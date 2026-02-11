@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System - AUCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-container h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        #addBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #addBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .list-container {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .list-container h2 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        #studentCount {
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            color: #495057;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-pass {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-fail {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+            font-size: 1.2em;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stats-container {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .stats-container h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card h3 {
+            font-size: 1em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card p {
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            td, th {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Management System</h1>
+            <p>AUCA - American University of Central Asia</p>
+        </header>
+
+        <main>
+            <!-- Add Student Form -->
+            <div class="form-container">
+                <h2>Add New Student</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Full Name:</label>
+                        <input type="text" id="studentName" placeholder="e.g. John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentId">Student ID:</label>
+                        <input type="text" id="studentId" placeholder="e.g. 2024001" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentGrade">Grade (%):</label>
+                        <input type="number" id="studentGrade" placeholder="e.g. 85" min="0" max="100" required>
+                    </div>
+                    
+                    <button type="submit" id="addBtn">➕ Add Student</button>
+                </form>
+            </div>
+
+            <!-- Student List -->
+            <div class="list-container">
+                <h2>Student List</h2>
+                <div id="studentCount">Total Students: 0</div>
+                
+                <div class="table-wrapper">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Student ID</th>
+                                <th>Grade (%)</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                            <!-- Students will appear here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="emptyMessage" class="empty-message">
+                    📭 No students added yet. Add your first student above!
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-container" id="statsSection" style="display: none;">
+                <h2>Class Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Average Grade</h3>
+                        <p id="avgGrade">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Highest Grade</h3>
+                        <p id="highestGrade">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Lowest Grade</h3>
+                        <p id="lowestGrade">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pass Rate</h3>
+                        <p id="passRate">0%</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Student Management System
+        // AUCA Student Project
+
+        // Student array to store all students
+        let students = [];
+
+        // DOM Elements
+        const studentForm = document.getElementById('studentForm');
+        const studentName = document.getElementById('studentName');
+        const studentId = document.getElementById('studentId');
+        const studentGrade = document.getElementById('studentGrade');
+        const studentList = document.getElementById('studentList');
+        const emptyMessage = document.getElementById('emptyMessage');
+        const studentCount = document.getElementById('studentCount');
+        const statsSection = document.getElementById('statsSection');
+        const avgGrade = document.getElementById('avgGrade');
+        const highestGrade = document.getElementById('highestGrade');
+        const lowestGrade = document.getElementById('lowestGrade');
+        const passRate = document.getElementById('passRate');
+
+        // Event Listeners
+        studentForm.addEventListener('submit', addStudent);
+
+        // Add Student Function
+        function addStudent(e) {
+            e.preventDefault();
+            
+            // Get input values
+            const name = studentName.value.trim();
+            const id = studentId.value.trim();
+            const grade = parseInt(studentGrade.value);
+            
+            // Validation
+            if (name === '' || id === '' || isNaN(grade)) {
+                alert('Please fill in all fields correctly!');
+                return;
+            }
+            
+            if (grade < 0 || grade > 100) {
+                alert('Grade must be between 0 and 100!');
+                return;
+            }
+            
+            // Check for duplicate ID
+            if (students.some(student => student.id === id)) {
+                alert('Student ID already exists!');
+                return;
+            }
+            
+            // Create student object
+            const student = {
+                name: name,
+                id: id,
+                grade: grade,
+                status: grade >= 60 ? 'Pass' : 'Fail'
+            };
+            
+            // Add to array
+            students.push(student);
+            
+            // Clear form
+            studentName.value = '';
+            studentId.value = '';
+            studentGrade.value = '';
+            
+            // Refresh display
+            displayStudents();
+            updateStats();
+        }
+
+        // Display Students Function
+        function displayStudents() {
+            // Clear current list
+            studentList.innerHTML = '';
+            
+            if (students.length === 0) {
+                emptyMessage.style.display = 'block';
+                studentCount.textContent = 'Total Students: 0';
+                statsSection.style.display = 'none';
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+            statsSection.style.display = 'block';
+            
+            // Sort students by name
+            students.sort((a, b) => a.name.localeCompare(b.name));
+            
+            // Display each student
+            students.forEach((student) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.id}</td>
+                    <td>${student.grade}%</td>
+                    <td><span class="status-${student.status.toLowerCase()}">${student.status}</span></td>
+                    <td><button class="delete-btn" onclick="deleteStudent('${student.id}')">Delete</button></td>
+                `;
+                
+                studentList.appendChild(row);
+            });
+            
+            // Update student count
+            studentCount.textContent = `Total Students: ${students.length}`;
+        }
+
+        // Delete Student Function
+        window.deleteStudent = function(id) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                students = students.filter(student => student.id !== id);
+                displayStudents();
+                updateStats();
+            }
+        };
+
+        // Update Statistics Function
+        function updateStats() {
+            if (students.length === 0) {
+                avgGrade.textContent = '0%';
+                highestGrade.textContent = '0%';
+                lowestGrade.textContent = '0%';
+                passRate.textContent = '0%';
+                return;
+            }
+            
+            // Calculate average
+            const total = students.reduce((sum, student) => sum + student.grade, 0);
+            const average = Math.round(total / students.length);
+            avgGrade.textContent = `${average}%`;
+            
+            // Find highest and lowest
+            const grades = students.map(student => student.grade);
+            const highest = Math.max(...grades);
+            const lowest = Math.min(...grades);
+            highestGrade.textContent = `${highest}%`;
+            lowestGrade.textContent = `${lowest}%`;
+            
+            // Calculate pass rate
+            const passed = students.filter(student => student.grade >= 60).length;
+            const passRateValue = Math.round((passed / students.length) * 100);
+            passRate.textContent = `${passRateValue}%`;
+        }
+
+        // Add sample students for demonstration
+        function addSampleStudents() {
+            const sampleStudents = [
+                { name: 'Alice Johnson', id: '2024001', grade: 85, status: 'Pass' },
+                { name: 'Bob Smith', id: '2024002', grade: 92, status: 'Pass' },
+                { name: 'Carol White', id: '2024003', grade: 45, status: 'Fail' },
+                { name: 'David Brown', id: '2024004', grade: 78, status: 'Pass' },
+                { name: 'Eva Kim', id: '2024005', grade: 95, status: 'Pass' }
+            ];
+            
+            students = [...sampleStudents];
+            displayStudents();
+            updateStats();
+        }
+
+        // Initialize with sample data
+        addSampleStudents();
+    </script>
+</body>
+</html>
